@@ -3,14 +3,33 @@
 ### `$ cat about_me.py`
 
 ```python
-gabriel = {
-    "role":     "Data Analyst @ Telefônica Brasil (Vivo)",
-    "focus":    ["data engineering", "pipeline automation", "reporting"],
-    "stack":    ["Python", "SQL", "Pandas", "NumPy", "Airflow", "scikit-learn"],
-    "tooling":  ["Git", "Docker", "Linux"],
-    "also":     ["C", "C#"],
-    "learning": ["PySpark", "Data Modeling", "Cloud Data Platforms"],
-}
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Developer:
+    name: str = "Gabriel Reimberg de Paiva"
+    role: str = "Data Analyst @ Telefônica Brasil (Vivo)"
+    main_language: str = "Python"
+
+    familiar_with: dict = field(default_factory=lambda: {
+        "data":      ["Pandas", "NumPy", "SQL"],
+        "pipelines": ["ETL / ELT", "Airflow"],
+        "ml":        ["scikit-learn"],
+        "tooling":   ["Git", "Docker", "Linux"],
+        "also_code": ["C", "C#"],
+    })
+
+    currently_learning: list = field(default_factory=lambda: [
+        "PySpark", "Data Modeling", "Cloud Data Platforms",
+    ])
+
+    def status(self) -> str:
+        return "building pipelines, breaking things, learning every day"
+
+
+if __name__ == "__main__":
+    print(Developer().status())
 ```
 
 ### `$ git log --stats`
